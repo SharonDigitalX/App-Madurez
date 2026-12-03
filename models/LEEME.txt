@@ -1,0 +1,2 @@
+Copie aquí el modelo entrenado (best.pt) con el nombre lavanda_cls.pt o limoncillo_cls.pt (o modelo_cls.pt para ambos).
+Los nombres de clase del modelo deben coincidir con los códigos de las categorías (L1..L4, S1..S3).

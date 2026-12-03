@@ -1,0 +1,11 @@
+# Dependencias de ejecución (Vercel las instala desde este archivo). Python 3.12.
+Flask>=3.0
+Pillow>=10.0
+numpy>=1.26
+openpyxl>=3.1
+# Producción en Vercel: base de datos Postgres (Neon) y fotos en Vercel Blob.
+# Local no se necesitan (se usa SQLite y disco); se importan solo si hay DATABASE_URL / BLOB_READ_WRITE_TOKEN.
+psycopg[binary]>=3.2
+vercel-blob>=0.5.0
+# Cuando exista el modelo entrenado NO use ultralytics/torch en Vercel (no cabe): exporte a ONNX y use onnxruntime.
+# onnxruntime

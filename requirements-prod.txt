@@ -1,0 +1,3 @@
+# Alternativa para un VPS con gunicorn (en Vercel no se usa este archivo).
+-r requirements.txt
+gunicorn>=22.0

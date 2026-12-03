@@ -1,0 +1,97 @@
+[
+ {
+  "id": "pina-semilla-md2",
+  "cultivo": "Piña",
+  "categoria": "Frutas",
+  "titulo": "Producción de semilla vegetativa de piña MD2",
+  "etapas": [
+   "Propagación",
+   "Siembra",
+   "Manejo"
+  ],
+  "resumen": "Bases para producir material de siembra de calidad física, fisiológica y sanitaria.",
+  "pasos": [
+   "Revisar los criterios de calidad del material vegetativo descritos en el manual.",
+   "Consultar la preparación del sitio y las prácticas de nutrición y riego para la producción de semilla.",
+   "Incorporar el monitoreo de plagas y enfermedades al seguimiento del material de propagación."
+  ],
+  "fuente": {
+   "titulo": "Manual técnico para la producción de semilla de piña, variedad MD2",
+   "entidad": "AGROSAVIA",
+   "url": "https://editorial.agrosavia.co/index.php/publicaciones/catalog/book/39",
+   "contexto": "Colombia · material vegetativo de la variedad MD2 · publicación de 2019"
+  },
+  "consulta": "2026-11-21"
+ },
+ {
+  "id": "albahaca-propagacion-cosecha",
+  "cultivo": "Albahaca",
+  "categoria": "Aromáticas",
+  "titulo": "Establecimiento y recolección de albahaca",
+  "etapas": [
+   "Propagación",
+   "Manejo",
+   "Cosecha"
+  ],
+  "resumen": "Consulta sobre multiplicación por semilla, características del suelo y recolección según el destino del cultivo.",
+  "pasos": [
+   "Considerar la multiplicación por semilla descrita en la ficha técnica.",
+   "Revisar el drenaje del suelo y la sensibilidad de la planta al frío.",
+   "Distinguir la recolección para uso culinario de la destinada a la obtención de esencia."
+  ],
+  "fuente": {
+   "titulo": "Albahaca · proyecto de especies aromáticas",
+   "entidad": "CIBNOR",
+   "url": "https://www.cibnor.gob.mx/personal/bmurillo/hierbas/albahaca.php",
+   "contexto": "México · ficha técnica de referencia"
+  },
+  "consulta": "2026-11-21"
+ },
+ {
+  "id": "manzanilla-establecimiento",
+  "cultivo": "Manzanilla",
+  "categoria": "Aromáticas",
+  "titulo": "Establecimiento y desarrollo de manzanilla",
+  "etapas": [
+   "Siembra",
+   "Manejo",
+   "Floración"
+  ],
+  "resumen": "Orientación de consulta sobre preparación del sustrato, siembra directa y etapas del desarrollo en producción familiar.",
+  "pasos": [
+   "Consultar la preparación de suelo o contenedor antes de establecer la siembra.",
+   "Identificar las fases de emergencia, desarrollo vegetativo y floración.",
+   "Revisar las indicaciones de agua y nutrición para el sistema de producción descrito en la carta tecnológica."
+  ],
+  "fuente": {
+   "titulo": "Carta tecnológica para el cultivo de manzanilla · Cartas tecnológicas de producción familiar",
+   "entidad": "INIFAP",
+   "url": "https://vun.inifap.gob.mx/VUN_MEDIA/BibliotecaWeb/_media/_publicacionespecial/10271_5032_Cartas_Tecnol%C3%B3gicas_hortalizas_huevo_de_gallina_y_carne_de_conejo_en_unidades_de_producci%C3%B3n_familiar.pdf",
+   "contexto": "México · producción familiar · documento PDF"
+  },
+  "consulta": "2026-11-21"
+ },
+ {
+  "id": "romero-propagacion-recoleccion",
+  "cultivo": "Romero",
+  "categoria": "Aromáticas",
+  "titulo": "Propagación y recolección de romero",
+  "etapas": [
+   "Propagación",
+   "Cosecha"
+  ],
+  "resumen": "Referencia sobre multiplicación por semilla, esquejes o división y recolección según el uso de la planta.",
+  "pasos": [
+   "Comparar las alternativas de propagación por semilla, esquejes y división de plantas.",
+   "Consultar las condiciones de exposición y clima descritas para la especie.",
+   "Distinguir el destino de la cosecha para destilación del aprovechamiento de hoja seca."
+  ],
+  "fuente": {
+   "titulo": "Romero · proyecto de especies aromáticas",
+   "entidad": "CIBNOR",
+   "url": "https://www.cibnor.gob.mx/personal/bmurillo/hierbas/romero.php",
+   "contexto": "México · ficha técnica de referencia"
+  },
+  "consulta": "2026-11-21"
+ }
+]

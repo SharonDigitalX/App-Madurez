@@ -1,0 +1,16 @@
+{
+  "name": "Madurez · Semillero UNIMINUTO Cali",
+  "short_name": "Madurez",
+  "description": "Análisis de imágenes y registro de madurez y calidad de plantas aromáticas.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#2F5F4D",
+  "theme_color": "#2F5F4D",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

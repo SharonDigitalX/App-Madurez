@@ -1,0 +1,529 @@
+{
+  "lavanda": {
+    "nombre": "Lavanda",
+    "tipo": "aromatica",
+    "ordinal": true,
+    "categorias": [
+      {
+        "codigo": "L1",
+        "nombre": "Botón cerrado",
+        "descripcion": "Ninguna flor abierta; solo botones cerrados."
+      },
+      {
+        "codigo": "L2",
+        "nombre": "Floración inicial",
+        "descripcion": "Menos de 50 % de flores abiertas."
+      },
+      {
+        "codigo": "L3",
+        "nombre": "Floración óptima",
+        "descripcion": "Entre 50 % y 75 % de flores abiertas (intervalo de cosecha citado por Crișan et al., 2023)."
+      },
+      {
+        "codigo": "L4",
+        "nombre": "Floración plena",
+        "descripcion": "Más de 75 % de flores abiertas."
+      }
+    ],
+    "grupo": "aromatica",
+    "cientifico": "Lavandula angustifolia"
+  },
+  "limoncillo": {
+    "nombre": "Limoncillo",
+    "tipo": "aromatica",
+    "ordinal": false,
+    "categorias": [
+      {
+        "codigo": "S1",
+        "nombre": "Hoja sana",
+        "descripcion": "Lámina foliar verde uniforme sin daño visible."
+      },
+      {
+        "codigo": "S2",
+        "nombre": "Hoja en transición / daño leve",
+        "descripcion": "Clorosis inicial o daño mecánico visible."
+      },
+      {
+        "codigo": "S3",
+        "nombre": "Hoja seca",
+        "descripcion": "Deshidratación avanzada o tejido seco."
+      }
+    ],
+    "grupo": "aromatica",
+    "cientifico": "Cymbopogon citratus"
+  },
+  "albahaca": {
+    "nombre": "Albahaca",
+    "grupo": "aromatica",
+    "cientifico": "Ocimum basilicum",
+    "ordinal": true,
+    "prefijo_colorimetro": "Aromatica",
+    "muestra": {
+      "individuo": "Planta",
+      "individuos": 3,
+      "zonas": 3,
+      "repeticiones": 3
+    },
+    "categorias": [
+      {
+        "codigo": "AB1",
+        "nombre": "Juvenil (inmaduro)",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 30–40, a* -18 a -12, b* 18–28. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            30,
+            40
+          ],
+          "a": [
+            -18,
+            -12
+          ],
+          "b": [
+            18,
+            28
+          ]
+        }
+      },
+      {
+        "codigo": "AB2",
+        "nombre": "Desarrollo vegetativo",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 35–45, a* -16 a -10, b* 20–30. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            35,
+            45
+          ],
+          "a": [
+            -16,
+            -10
+          ],
+          "b": [
+            20,
+            30
+          ]
+        }
+      },
+      {
+        "codigo": "AB3",
+        "nombre": "Madurez óptima (cosecha)",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 40–50, a* -14 a -6, b* 22–32. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            40,
+            50
+          ],
+          "a": [
+            -14,
+            -6
+          ],
+          "b": [
+            22,
+            32
+          ]
+        }
+      },
+      {
+        "codigo": "AB4",
+        "nombre": "Senescencia",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 50–65, a* -5 a 5, b* 30–45. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            50,
+            65
+          ],
+          "a": [
+            -5,
+            5
+          ],
+          "b": [
+            30,
+            45
+          ]
+        }
+      }
+    ]
+  },
+  "manzanilla": {
+    "nombre": "Manzanilla",
+    "grupo": "aromatica",
+    "cientifico": "Matricaria chamomilla",
+    "ordinal": true,
+    "prefijo_colorimetro": "Manzanilla",
+    "muestra": {
+      "individuo": "Planta",
+      "individuos": 3,
+      "zonas": 3,
+      "repeticiones": 3
+    },
+    "categorias": [
+      {
+        "codigo": "MZ1",
+        "nombre": "Juvenil (inmaduro)",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 45–60, a* -10 a -5, b* 15–25. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            45,
+            60
+          ],
+          "a": [
+            -10,
+            -5
+          ],
+          "b": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "codigo": "MZ2",
+        "nombre": "Desarrollo vegetativo",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 50–65, a* -8 a -3, b* 20–35. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            50,
+            65
+          ],
+          "a": [
+            -8,
+            -3
+          ],
+          "b": [
+            20,
+            35
+          ]
+        }
+      },
+      {
+        "codigo": "MZ3",
+        "nombre": "Madurez óptima (cosecha)",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 75–85, a* -2 a 3, b* 35–60. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            75,
+            85
+          ],
+          "a": [
+            -2,
+            3
+          ],
+          "b": [
+            35,
+            60
+          ]
+        }
+      },
+      {
+        "codigo": "MZ4",
+        "nombre": "Senescencia",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 80–90, a* 2 a 8, b* 40–70. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            80,
+            90
+          ],
+          "a": [
+            2,
+            8
+          ],
+          "b": [
+            40,
+            70
+          ]
+        }
+      }
+    ]
+  },
+  "romero": {
+    "nombre": "Romero",
+    "grupo": "aromatica",
+    "cientifico": "Salvia rosmarinus",
+    "ordinal": true,
+    "prefijo_colorimetro": "Romero",
+    "muestra": {
+      "individuo": "Planta",
+      "individuos": 3,
+      "zonas": 3,
+      "repeticiones": 3
+    },
+    "categorias": [
+      {
+        "codigo": "RO1",
+        "nombre": "Juvenil (inmaduro)",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 25–35, a* -20 a -14, b* 15–22. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            25,
+            35
+          ],
+          "a": [
+            -20,
+            -14
+          ],
+          "b": [
+            15,
+            22
+          ]
+        }
+      },
+      {
+        "codigo": "RO2",
+        "nombre": "Desarrollo vegetativo",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 28–40, a* -18 a -10, b* 18–28. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            28,
+            40
+          ],
+          "a": [
+            -18,
+            -10
+          ],
+          "b": [
+            18,
+            28
+          ]
+        }
+      },
+      {
+        "codigo": "RO3",
+        "nombre": "Madurez óptima (cosecha)",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 35–45, a* -12 a -5, b* 20–30. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            35,
+            45
+          ],
+          "a": [
+            -12,
+            -5
+          ],
+          "b": [
+            20,
+            30
+          ]
+        }
+      },
+      {
+        "codigo": "RO4",
+        "nombre": "Senescencia",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 45–60, a* -2 a 6, b* 25–45. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            45,
+            60
+          ],
+          "a": [
+            -2,
+            6
+          ],
+          "b": [
+            25,
+            45
+          ]
+        }
+      }
+    ]
+  },
+  "pina": {
+    "nombre": "Piña",
+    "grupo": "fruta",
+    "cientifico": "Ananas comosus",
+    "ordinal": true,
+    "prefijo_colorimetro": "Piña",
+    "muestra": {
+      "individuo": "Fruta",
+      "individuos": 3,
+      "zonas": 3,
+      "repeticiones": 3
+    },
+    "categorias": [
+      {
+        "codigo": "PI1",
+        "nombre": "No madura",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 0–20, a* 0 a 7, b* 0–13. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            0,
+            20
+          ],
+          "a": [
+            0,
+            7
+          ],
+          "b": [
+            0,
+            13
+          ]
+        }
+      },
+      {
+        "codigo": "PI2",
+        "nombre": "Inicio de maduración",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 20–28, a* 6 a 8, b* 13–19. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            20,
+            28
+          ],
+          "a": [
+            6,
+            8
+          ],
+          "b": [
+            13,
+            19
+          ]
+        }
+      },
+      {
+        "codigo": "PI3",
+        "nombre": "Maduración temprana",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 28–36, a* 7 a 9, b* 16–22. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            28,
+            36
+          ],
+          "a": [
+            7,
+            9
+          ],
+          "b": [
+            16,
+            22
+          ]
+        }
+      },
+      {
+        "codigo": "PI4",
+        "nombre": "Maduración media",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 36–44, a* 8 a 12, b* 19–25. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            36,
+            44
+          ],
+          "a": [
+            8,
+            12
+          ],
+          "b": [
+            19,
+            25
+          ]
+        }
+      },
+      {
+        "codigo": "PI5",
+        "nombre": "Casi madura",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 44–52, a* 10 a 14, b* 22–28. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            44,
+            52
+          ],
+          "a": [
+            10,
+            14
+          ],
+          "b": [
+            22,
+            28
+          ]
+        }
+      },
+      {
+        "codigo": "PI6",
+        "nombre": "Maduración óptima",
+        "descripcion": "Estado definido en Colorimetría por rangos L* 52–100, a* 12 a 20, b* 25–100. Provisional: pendiente de validar con el docente.",
+        "rangos_lab": {
+          "L": [
+            52,
+            100
+          ],
+          "a": [
+            12,
+            20
+          ],
+          "b": [
+            25,
+            100
+          ]
+        }
+      }
+    ]
+  },
+  "oregano": {
+    "nombre": "Orégano",
+    "tipo": "aromatica",
+    "ordinal": false,
+    "categorias": [
+      {
+        "codigo": "O1",
+        "nombre": "Follaje sano en desarrollo",
+        "descripcion": "Hojas verdes aromáticas sin manchas ni marchitez."
+      },
+      {
+        "codigo": "O2",
+        "nombre": "Punto óptimo de cosecha",
+        "descripcion": "Máxima densidad foliar antes de floración plena."
+      },
+      {
+        "codigo": "O3",
+        "nombre": "Hoja deteriorada o seca",
+        "descripcion": "Clorosis, manchas foliares o secado."
+      }
+    ],
+    "grupo": "aromatica",
+    "cientifico": "Origanum vulgare"
+  },
+  "menta": {
+    "nombre": "Menta",
+    "tipo": "aromatica",
+    "ordinal": false,
+    "categorias": [
+      {
+        "codigo": "MT1",
+        "nombre": "Follaje fresco sano",
+        "descripcion": "Hojas turgentes verde oscuro sin daño."
+      },
+      {
+        "codigo": "MT2",
+        "nombre": "Madurez de corte",
+        "descripcion": "Tallos desarrollados listos para recolección."
+      },
+      {
+        "codigo": "MT3",
+        "nombre": "Marchitez o daño foliar",
+        "descripcion": "Oxidación, manchas o pérdida de turgencia."
+      }
+    ],
+    "grupo": "aromatica",
+    "cientifico": "Mentha spp."
+  },
+  "tomillo": {
+    "nombre": "Tomillo",
+    "tipo": "aromatica",
+    "ordinal": false,
+    "categorias": [
+      {
+        "codigo": "T1",
+        "nombre": "Brote verde sano",
+        "descripcion": "Ramas jóvenes con follaje compacto y sano."
+      },
+      {
+        "codigo": "T2",
+        "nombre": "Madurez óptima",
+        "descripcion": "Inicio de floración con alta concentración aromática."
+      },
+      {
+        "codigo": "T3",
+        "nombre": "Lignificación / secado",
+        "descripcion": "Tallos muy leñosos o follaje seco."
+      }
+    ],
+    "grupo": "aromatica",
+    "cientifico": "Thymus vulgaris"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "procedencias": ["Campo", "Ciudad"],
+  "tipos_adquisicion": {
+    "Campo": ["Cultivo o finca", "Huerta o jardín rural", "Recolección en campo", "Otro"],
+    "Ciudad": ["Vivero", "Jardín o huerta urbana", "Plaza de mercado", "Otro"]
+  }
+}

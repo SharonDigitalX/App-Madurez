@@ -1,0 +1,1755 @@
+{
+ "meta": {
+  "nombre": "Savia",
+  "version": 1,
+  "descripcion": "Base de conocimiento del asistente guiado. Cada respuesta proviene de la documentación del proyecto. Para ampliar el asistente, agregue entradas a «entradas»."
+ },
+ "entradas": [
+  {
+   "id": "que_es",
+   "tema": "General",
+   "titulo": "¿Qué es Madurez?",
+   "ejemplos": [
+    "para que sirve la plataforma madurez",
+    "que es esta plataforma",
+    "que hace la aplicacion",
+    "de que trata el proyecto",
+    "explicame la plataforma",
+    "que es madurez"
+   ],
+   "claves": [
+    "madurez",
+    "plataforma",
+    "aplicacion",
+    "sirve",
+    "proyecto",
+    "semillero",
+    "objetivo"
+   ],
+   "texto": "**Madurez** es la plataforma web del semillero de investigación de UNIMINUTO Cali para analizar imágenes de plantas aromáticas del Valle del Cauca.\n- Estima la **etapa de madurez o la calidad visual** a partir de una foto.\n- Guarda cada análisis con su **adquisición** (campo o ciudad) y su **origen geográfico**.\n- Permite **buscar, corregir, exportar y compartir** los registros.\nHoy el catálogo incluye aromáticas (**lavanda, limoncillo, albahaca, manzanilla y romero**) y una fruta (**piña**). Es un primer avance: solo lavanda y limoncillo tienen un prototipo por color y el resto espera su modelo entrenado (ver «modo prototipo»).",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Qué no hace la plataforma?",
+     "e": "¿Qué no hace la plataforma?"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cómo empiezo?",
+     "e": "¿Cómo empiezo?"
+    }
+   ],
+   "siguientes": [
+    "que_no_hace",
+    "como_empezar"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "que_no_hace",
+   "tema": "General",
+   "titulo": "Límites de la plataforma",
+   "ejemplos": [
+    "que no hace la plataforma",
+    "mide el aroma",
+    "mide los compuestos volatiles",
+    "reemplaza el laboratorio",
+    "es confiable el resultado",
+    "puedo usar los resultados en la investigacion"
+   ],
+   "claves": [
+    "aroma",
+    "volatil",
+    "volatiles",
+    "compuestos",
+    "laboratorio",
+    "confiable",
+    "limitaciones",
+    "no hace",
+    "valido",
+    "validado",
+    "sustituye",
+    "reemplaza",
+    "fiable"
+   ],
+   "texto": "La plataforma **informa el estado de madurez y la calidad visual** a partir de la imagen. **No mide aromas ni la concentración de compuestos volátiles** y no sustituye los métodos de laboratorio; para eso se usan los datos de referencia del semillero.\nAdemás, mientras el modelo YOLO no esté entrenado y validado, los resultados son de **modo prototipo** y no deben usarse como datos de investigación.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Qué es el modo prototipo?",
+     "e": "¿Qué es el modo prototipo?"
+    }
+   ],
+   "siguientes": [
+    "modo_prototipo"
+   ],
+   "rol": null,
+   "fuente": "Anteproyecto del semillero",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "modo_prototipo",
+   "tema": "General",
+   "titulo": "Modo prototipo",
+   "ejemplos": [
+    "que es el modo prototipo",
+    "por que dice prototipo",
+    "sin modelo entrenado",
+    "el modelo no esta entrenado",
+    "cuando habra modelo yolo",
+    "por que el resultado no esta validado"
+   ],
+   "claves": [
+    "prototipo",
+    "entrenado",
+    "entrenar",
+    "sin entrenar",
+    "provisional",
+    "provisionales",
+    "validado",
+    "umbrales"
+   ],
+   "texto": "El **modo prototipo** estima la categoría solo por **color (HSV)** con umbrales provisionales, para poder probar la plataforma completa mientras se construye el conjunto de imágenes. **No está validado científicamente** y por eso no entrega un porcentaje de confianza.\nCuando exista un modelo YOLO entrenado y se copie a la carpeta `models/`, la plataforma lo detecta y deja de usar el prototipo.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo se conecta el modelo YOLO?",
+     "e": "¿Cómo se conecta el modelo YOLO?"
+    }
+   ],
+   "siguientes": [
+    "conectar_modelo",
+    "yolo_que_es"
+   ],
+   "rol": null,
+   "fuente": "Documentación de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "especies",
+   "tema": "General",
+   "titulo": "Especies que se analizan",
+   "ejemplos": [
+    "que especies de plantas se estudian",
+    "con que especies trabaja",
+    "trabaja con romero",
+    "puedo analizar menta o albahaca",
+    "que aromaticas hay",
+    "solo lavanda",
+    "que plantas se pueden analizar",
+    "que plantas incluye el proyecto"
+   ],
+   "claves": [
+    "especies",
+    "plantas",
+    "aromaticas",
+    "romero",
+    "menta",
+    "albahaca",
+    "lavanda",
+    "limoncillo",
+    "cuales"
+   ],
+   "texto": "Estas son las especies del catálogo:\n- **Lavanda**: fase 1 (prueba piloto y primer conjunto de imágenes).\n- **Limoncillo**: siguiente especie, con prototipo por color.\n- **Albahaca, manzanilla, romero y piña**: vienen del sistema de **Colorimetría** (lecturas con colorímetro). Sus estados se definen por rangos L*a*b* y son **provisionales** hasta validarlos con el docente.\nPara albahaca, manzanilla, romero y piña todavía **no hay modelo de imagen entrenado**: la muestra se guarda sin categoría automática y se etiqueta con el colorímetro o con el investigador para poder entrenar. Otras plantas (por ejemplo menta) no están en el proyecto.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo identifico la muestra exacta?",
+     "e": "¿Cómo identifico la muestra exacta?"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cuáles son las etapas de la lavanda?",
+     "e": "¿Cuáles son las etapas de la lavanda?"
+    }
+   ],
+   "siguientes": [
+    "etapas_dinamico",
+    "muestra_exacta"
+   ],
+   "rol": null,
+   "fuente": "Alcance definido por el semillero y catálogo de Colorimetría",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "como_empezar",
+   "tema": "General",
+   "titulo": "Cómo empezar",
+   "ejemplos": [
+    "como empiezo",
+    "por donde empiezo",
+    "primeros pasos",
+    "como uso la plataforma",
+    "guia rapida",
+    "tutorial",
+    "ayuda para empezar"
+   ],
+   "claves": [
+    "empezar",
+    "empiezo",
+    "comenzar",
+    "inicio",
+    "pasos",
+    "tutorial",
+    "guia",
+    "usar",
+    "uso"
+   ],
+   "texto": "**Guía rápida en 5 pasos**\n1. Entra a **Analizar**.\n2. Elige **Cargar**, **Foto** o **Escanear** y consigue la imagen de la planta.\n3. Completa **datos de la muestra, adquisición y origen geográfico**.\n4. Pulsa **Analizar** y revisa el resultado.\n5. Pulsa **Guardar en mis registros**; después podrás buscarlo, corregirlo y exportarlo en **Registros**.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/analizar",
+     "e": "Ir a Analizar"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cómo tomo una buena foto?",
+     "e": "¿Cómo tomo una buena foto?"
+    }
+   ],
+   "siguientes": [
+    "como_analizar",
+    "buena_foto"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "como_analizar",
+   "tema": "Análisis",
+   "titulo": "Cómo analizar una planta",
+   "ejemplos": [
+    "como analizo una planta",
+    "como subo una imagen",
+    "como hago un analisis",
+    "cargar foto",
+    "formas de capturar la imagen",
+    "diferencia entre cargar foto y escanear"
+   ],
+   "claves": [
+    "analizar",
+    "analizo",
+    "analisis",
+    "cargar",
+    "subir",
+    "foto",
+    "escanear",
+    "capturar",
+    "imagen"
+   ],
+   "texto": "En **Analizar** hay tres pestañas:\n- **Cargar**: eliges una imagen guardada en tu dispositivo (JPG, PNG o WebP, hasta 15 MB).\n- **Foto**: se abre la cámara del teléfono para tomar la foto.\n- **Escanear**: vista previa en vivo con la cámara del navegador; analiza fotogramas y tú pulsas **Capturar** para guardar uno.\nLuego completa los datos de la muestra y pulsa **Analizar**.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/analizar",
+     "e": "Ir a Analizar"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cómo funciona el escaneo en vivo?",
+     "e": "¿Cómo funciona el escaneo en vivo?"
+    }
+   ],
+   "siguientes": [
+    "escaner_vivo",
+    "buena_foto"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "buena_foto",
+   "tema": "Análisis",
+   "titulo": "Cómo tomar una buena foto",
+   "ejemplos": [
+    "como tomo una buena foto",
+    "que distancia debo usar",
+    "con que luz fotografio",
+    "consejos para la foto",
+    "como debe ser la imagen",
+    "uso flash",
+    "que fondo uso",
+    "usar zoom"
+   ],
+   "claves": [
+    "buena foto",
+    "luz",
+    "distancia",
+    "flash",
+    "fondo",
+    "zoom",
+    "enfoque",
+    "enfocar",
+    "consejos",
+    "recomendaciones",
+    "calidad",
+    "tomar",
+    "encuadre"
+   ],
+   "texto": "**Recomendaciones del protocolo de captura del semillero**\n- **Luz suave y pareja** (ventana con luz indirecta, sombra luminosa o día nublado). Evita el sol directo y el **flash**.\n- **Distancia de 30 a 40 cm** (los estudios revisados usan entre 30 y 55 cm) y **zoom 1×**: acércate con el cuerpo, no con el zoom.\n- **Fondo liso y mate** (tela o cartulina blanca o gris).\n- Que las espigas ocupen **al menos la mitad de la altura** de la foto y estén completas.\n- Toca la pantalla para **enfocar** y descarta fotos movidas, oscuras o quemadas.\nEstas pautas son un protocolo en validación (prueba piloto); la distancia y la luz tienen respaldo en artículos científicos, y la regla de «mitad de la altura» es un criterio práctico del equipo.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Qué significan los avisos de calidad de la foto?",
+     "e": "¿Qué significan los avisos de calidad de la foto?"
+    }
+   ],
+   "siguientes": [
+    "avisos_calidad",
+    "angulos"
+   ],
+   "rol": null,
+   "fuente": "Guía de la prueba piloto (Kim et al., 2025; Fatehi et al., 2025; Franco Montoya et al., 2025)",
+   "nivel": "propuesta"
+  },
+  {
+   "id": "avisos_calidad",
+   "tema": "Análisis",
+   "titulo": "Avisos de calidad de la foto",
+   "ejemplos": [
+    "que significan los avisos de calidad",
+    "dice que la foto esta borrosa",
+    "foto muy oscura",
+    "foto quemada",
+    "la imagen es pequena",
+    "por que me advierte de la foto"
+   ],
+   "claves": [
+    "aviso",
+    "avisos",
+    "advertencia",
+    "borrosa",
+    "borroso",
+    "oscura",
+    "oscuro",
+    "quemada",
+    "clara",
+    "pequena",
+    "pequeño",
+    "calidad de la foto",
+    "nitidez"
+   ],
+   "texto": "Antes de analizar, la plataforma revisa tamaño, luz y enfoque y puede avisarte:\n- **Imagen pequeña**: usa una foto con al menos 480 px de lado corto.\n- **Muy oscura**: busca luz suave y pareja.\n- **Muy clara o quemada**: evita el sol directo.\n- **Borrosa**: toca la pantalla para enfocar y repite la toma.\nLos avisos **no bloquean** el análisis, pero una foto de mala calidad da resultados poco fiables. Los umbrales de estos avisos son provisionales.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo tomo una buena foto?",
+     "e": "¿Cómo tomo una buena foto?"
+    }
+   ],
+   "siguientes": [
+    "buena_foto"
+   ],
+   "rol": null,
+   "fuente": "Documentación de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "escaner_vivo",
+   "tema": "Análisis",
+   "titulo": "Escaneo en vivo",
+   "ejemplos": [
+    "como funciona el escaneo en vivo",
+    "escanear en tiempo real",
+    "usar la camara en vivo",
+    "para que sirve capturar en escanear",
+    "analisis en tiempo real"
+   ],
+   "claves": [
+    "escaneo",
+    "escanear",
+    "escaner",
+    "vivo",
+    "tiempo real",
+    "camara",
+    "capturar",
+    "fotograma"
+   ],
+   "texto": "En **Escanear** activas la cámara del navegador: la plataforma analiza un fotograma cada 2 segundos y muestra la categoría estimada sobre la vista previa. Cuando el encuadre sea bueno pulsa **Capturar**: esa imagen se analiza y se guarda con los datos de la muestra.\nNecesita permiso de cámara y una conexión segura (**HTTPS**) o abrir la plataforma desde `localhost`. Es una función complementaria.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "La cámara no abre, ¿qué hago?",
+     "e": "La cámara no abre, ¿qué hago?"
+    }
+   ],
+   "siguientes": [
+    "camara_no_abre"
+   ],
+   "rol": null,
+   "fuente": "Documentación de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "camara_no_abre",
+   "tema": "Análisis",
+   "titulo": "La cámara no abre",
+   "ejemplos": [
+    "la camara no abre",
+    "no funciona la camara",
+    "no se puede abrir la camara",
+    "permiso de camara",
+    "escanear no funciona",
+    "pantalla negra en escanear"
+   ],
+   "claves": [
+    "camara",
+    "permiso",
+    "bloqueada",
+    "negra",
+    "no abre",
+    "no funciona",
+    "https",
+    "navegador"
+   ],
+   "texto": "Si la cámara no abre:\n1. Revisa el **permiso de cámara** del navegador (candado junto a la dirección) y permítelo.\n2. El escaneo en vivo y la ubicación exigen **HTTPS** (o `localhost`); en una dirección `http://` de la red local no funcionan.\n3. Cierra otras apps que usen la cámara.\n4. Mientras tanto usa **Foto** (abre la cámara del teléfono) o **Cargar**: no necesitan HTTPS.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/analizar",
+     "e": "Ir a Analizar"
+    }
+   ],
+   "siguientes": [
+    "escaner_vivo"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "ubicacion_gps",
+   "tema": "Análisis",
+   "titulo": "Ubicación (GPS)",
+   "ejemplos": [
+    "como uso mi ubicacion",
+    "boton usar mi ubicacion no funciona",
+    "coordenadas",
+    "latitud y longitud",
+    "obtener gps",
+    "no obtiene la ubicacion"
+   ],
+   "claves": [
+    "ubicacion",
+    "gps",
+    "coordenadas",
+    "latitud",
+    "longitud"
+   ],
+   "texto": "En **Origen geográfico**, el botón **Usar mi ubicación** llena la latitud y la longitud con el GPS del dispositivo. Requiere permiso de ubicación y **HTTPS**. Si no funciona, escribe el municipio y la vereda o barrio: las coordenadas son opcionales.\nSi registras coordenadas, el resultado y el detalle muestran un enlace al mapa.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Qué datos de origen debo llenar?",
+     "e": "¿Qué datos de origen debo llenar?"
+    }
+   ],
+   "siguientes": [
+    "origen"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "angulos",
+   "tema": "Captura",
+   "titulo": "Ángulos de toma",
+   "ejemplos": [
+    "que angulos debo usar",
+    "desde que angulo tomo la foto",
+    "cenital oblicuo lateral",
+    "cuantos angulos"
+   ],
+   "claves": [
+    "angulo",
+    "angulos",
+    "cenital",
+    "oblicuo",
+    "lateral",
+    "arriba",
+    "posicion"
+   ],
+   "texto": "Para el conjunto de imágenes del semillero se usan **tres ángulos**:\n- **Cenital (90°)**: desde arriba, con el teléfono paralelo a la mesa.\n- **Oblicuo (45°)**: inclinado, a 30–40 cm.\n- **Lateral (0°)**: de frente, a la altura de la planta.\nLos ángulos cenital y lateral tienen respaldo en estudios con teléfonos; el de 45° es una propuesta intermedia del equipo.\nPara un análisis suelto en la plataforma basta una buena foto.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo tomo una buena foto?",
+     "e": "¿Cómo tomo una buena foto?"
+    }
+   ],
+   "siguientes": [
+    "buena_foto",
+    "prueba_piloto"
+   ],
+   "rol": null,
+   "fuente": "Guía de la prueba piloto",
+   "nivel": "propuesta"
+  },
+  {
+   "id": "indice_visual",
+   "tema": "Resultado",
+   "titulo": "Índice visual",
+   "ejemplos": [
+    "que es el indice visual",
+    "que significa el porcentaje del circulo",
+    "que mide el indice",
+    "que es el 85 por ciento del resultado"
+   ],
+   "claves": [
+    "indice",
+    "indice visual",
+    "porcentaje",
+    "circulo",
+    "anillo",
+    "puntaje"
+   ],
+   "texto": "El **índice visual** (0 a 100 %) resume la estimación a partir de la imagen. En el modo prototipo se calcula a partir del color (por ejemplo, la fracción de píxeles violeta en lavanda); con YOLO será una posición esperada en la escala de etapas calculada con las probabilidades del modelo.\n**No es un porcentaje de compuestos químicos ni una medida validada**: es un apoyo visual provisional.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Qué son los indicadores visuales?",
+     "e": "¿Qué son los indicadores visuales?"
+    }
+   ],
+   "siguientes": [
+    "indicadores",
+    "confianza"
+   ],
+   "rol": null,
+   "fuente": "Documentación de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "indicadores",
+   "tema": "Resultado",
+   "titulo": "Indicadores visuales",
+   "ejemplos": [
+    "que miden las tres barras de uniformidad marchitez y manchas",
+    "uniformidad de color",
+    "ausencia de marchitez",
+    "ausencia de manchas",
+    "que miden las barras"
+   ],
+   "claves": [
+    "indicadores",
+    "uniformidad",
+    "marchitez",
+    "manchas",
+    "barras"
+   ],
+   "texto": "Las tres barras estiman, de 0 a 100, qué tan **uniforme** es el color, qué tan **libre de marchitez** (tonos secos) y qué tan **libre de manchas oscuras** se ve la planta en la foto. Se calculan con el color de la imagen y son **provisionales**: sirven para orientar, no para decidir.",
+   "acciones": [],
+   "siguientes": [
+    "indice_visual"
+   ],
+   "rol": null,
+   "fuente": "Documentación de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "confianza",
+   "tema": "Resultado",
+   "titulo": "Confianza del modelo",
+   "ejemplos": [
+    "que es la confianza",
+    "por que no aparece confianza",
+    "confianza alta media baja",
+    "que tan seguro esta el modelo"
+   ],
+   "claves": [
+    "confianza",
+    "seguro",
+    "segura",
+    "probabilidad",
+    "alta",
+    "baja"
+   ],
+   "texto": "La **confianza** es qué tan seguro está el modelo YOLO de su respuesta. La interfaz la clasifica como **alta** (80 % o más), **media** (50 % a 79 %) o **baja**; si es baja, revisa la foto o corrige la etiqueta.\nEn modo prototipo **no hay confianza** porque no hay modelo entrenado; en su lugar se muestra la insignia «Prototipo · sin modelo entrenado».",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo corrijo la etiqueta del modelo?",
+     "e": "¿Cómo corrijo la etiqueta del modelo?"
+    }
+   ],
+   "siguientes": [
+    "corregir_etiqueta",
+    "modo_prototipo"
+   ],
+   "rol": null,
+   "fuente": "Documentación de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "corregir_etiqueta",
+   "tema": "Registros",
+   "titulo": "Corregir la etiqueta",
+   "ejemplos": [
+    "como corrijo la etiqueta",
+    "el modelo se equivoco",
+    "cambiar la categoria",
+    "etiqueta del investigador",
+    "corregir el resultado"
+   ],
+   "claves": [
+    "corregir",
+    "corrijo",
+    "cambiar",
+    "etiqueta",
+    "equivoco",
+    "equivocado",
+    "incorrecto",
+    "investigador"
+   ],
+   "texto": "Abre la muestra en **Registros** y, en **Etiqueta del investigador**, pulsa la categoría correcta. Queda guardada como corrección (con tu usuario) y se usa como **categoría final**; la estimación original del modelo se conserva.\nSolo puede corregir quien creó la muestra o el administrador.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/registros",
+     "e": "Ir a Registros"
+    }
+   ],
+   "siguientes": [
+    "roles"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "calidad_vs_madurez",
+   "tema": "Resultado",
+   "titulo": "Calidad y madurez",
+   "ejemplos": [
+    "que diferencia hay entre calidad y madurez",
+    "madurez o calidad",
+    "por que separan calidad y madurez",
+    "hoja sana o seca es madurez"
+   ],
+   "claves": [
+    "calidad",
+    "madurez",
+    "diferencia",
+    "separan",
+    "sana",
+    "seca"
+   ],
+   "texto": "Son variables distintas: **madurez** es la etapa de desarrollo (en lavanda, el porcentaje de flores abiertas) y **calidad visual** es el estado de la planta (sana, no sana, seca). Los estudios revisados las separan porque se confunden fácilmente al etiquetar. En limoncillo las clases propuestas son de **calidad de hoja** (S1 a S3); su madurez aún se debe definir con el docente.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cuáles son las etapas del limoncillo?",
+     "e": "¿Cuáles son las etapas del limoncillo?"
+    }
+   ],
+   "siguientes": [
+    "etapas_dinamico"
+   ],
+   "rol": null,
+   "fuente": "Tao et al. (2024); Cordeiro et al. (2025)",
+   "nivel": "sustentado"
+  },
+  {
+   "id": "adquisicion",
+   "tema": "Datos de la muestra",
+   "titulo": "Adquisición de la planta",
+   "ejemplos": [
+    "que es la adquisicion",
+    "campo o ciudad",
+    "tipo de adquisicion",
+    "que pongo en procedencia",
+    "de donde se obtuvo la planta",
+    "vivero o cultivo"
+   ],
+   "claves": [
+    "adquisicion",
+    "procedencia",
+    "campo",
+    "ciudad",
+    "vivero",
+    "cultivo",
+    "finca",
+    "mercado",
+    "huerta",
+    "sitio"
+   ],
+   "texto": "En **Analizar › Adquisición** indicas de dónde salió la planta:\n- **Procedencia**: **Campo** o **Ciudad**.\n- **Tipo de adquisición**: si es campo, cultivo o finca, huerta o jardín rural, recolección en campo u otro; si es ciudad, vivero, jardín o huerta urbana, plaza de mercado u otro.\n- **Nombre del sitio** (finca o vivero), opcional.\nEs un parámetro pedido por el docente; aparece en el resultado, el detalle, el filtro de origen y la exportación.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Qué datos de origen debo llenar?",
+     "e": "¿Qué datos de origen debo llenar?"
+    }
+   ],
+   "siguientes": [
+    "origen",
+    "por_que_origen"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "origen",
+   "tema": "Datos de la muestra",
+   "titulo": "Origen geográfico",
+   "ejemplos": [
+    "que datos de origen debo llenar",
+    "origen geografico",
+    "que municipio pongo",
+    "departamento y municipio",
+    "vereda o barrio",
+    "de donde es la planta"
+   ],
+   "claves": [
+    "origen",
+    "geografico",
+    "municipio",
+    "departamento",
+    "vereda",
+    "barrio",
+    "corregimiento",
+    "zona"
+   ],
+   "texto": "En **Origen geográfico** completas:\n- **Departamento** (Valle del Cauca por defecto) y **municipio** (lista de los 42 municipios del Valle; si eliges otro departamento lo escribes).\n- **Vereda, corregimiento o barrio** (opcional).\n- **Coordenadas** con **Usar mi ubicación** (opcional, requiere HTTPS).\nEl municipio y el tipo de adquisición son obligatorios.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Por qué piden el origen y la adquisición?",
+     "e": "¿Por qué piden el origen y la adquisición?"
+    }
+   ],
+   "siguientes": [
+    "por_que_origen",
+    "ubicacion_gps"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "por_que_origen",
+   "tema": "Datos de la muestra",
+   "titulo": "Por qué se piden estos datos",
+   "ejemplos": [
+    "por que piden el origen y la adquisicion",
+    "para que sirven los datos de la muestra",
+    "por que tengo que llenar tantos campos",
+    "para que sirve el lote"
+   ],
+   "claves": [
+    "porque",
+    "para que",
+    "sirven",
+    "campos",
+    "obligatorio",
+    "obligatorios",
+    "lote",
+    "metadatos"
+   ],
+   "texto": "Cada dato permite **filtrar, comparar y explicar resultados** después: por ejemplo, ver si las plantas de campo y de vivero maduran distinto, o si un municipio tiene más muestras. Con una base grande y bien organizada es más fácil entender los errores del modelo. Un dato bien registrado evita repetir la captura.\nEl **lote** es el código de agrupación de tus plantas (opcional) y la **fecha de toma** es la del día de la foto.",
+   "acciones": [],
+   "siguientes": [
+    "adquisicion",
+    "origen"
+   ],
+   "rol": null,
+   "fuente": "Principios FAIR (Wilkinson et al., 2016)",
+   "nivel": "sustentado"
+  },
+  {
+   "id": "guardar",
+   "tema": "Registros",
+   "titulo": "Guardar el análisis",
+   "ejemplos": [
+    "como guardo el resultado",
+    "guardar en mis registros",
+    "donde queda mi analisis",
+    "por que no aparece mi muestra en registros",
+    "que es un borrador"
+   ],
+   "claves": [
+    "guardar",
+    "guardo",
+    "guardado",
+    "registro",
+    "registros",
+    "borrador",
+    "aparece",
+    "descartar"
+   ],
+   "texto": "Al analizar, la muestra queda como **borrador**. Para conservarla pulsa **Guardar en mis registros**: pasa a **guardada** y aparece en **Registros**. Si no te sirve, pulsa **Descartar análisis**.\nSi no ves una muestra en Registros, probablemente quedó como borrador (no se guardó) o tienes un filtro activo.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/registros",
+     "e": "Ir a Registros"
+    }
+   ],
+   "siguientes": [
+    "buscar_filtrar"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "buscar_filtrar",
+   "tema": "Registros",
+   "titulo": "Buscar y filtrar",
+   "ejemplos": [
+    "como busco una muestra",
+    "como filtro por municipio",
+    "filtrar por categoria",
+    "buscar por fecha",
+    "ver solo mis registros",
+    "filtro por origen"
+   ],
+   "claves": [
+    "buscar",
+    "busco",
+    "filtrar",
+    "filtro",
+    "filtros",
+    "municipio",
+    "fecha",
+    "especie",
+    "madurez",
+    "origen",
+    "mis registros"
+   ],
+   "texto": "En **Registros** puedes:\n- **Buscar** por especie, municipio, sitio, tipo de adquisición o código de muestra.\n- Usar los filtros **Especie**, **Madurez**, **Origen** (procedencia y municipio) y **Fecha** (desde y hasta).\n- Pulsar **Mis registros** para ver solo los tuyos y **Todos** para limpiar los filtros.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/registros",
+     "e": "Ir a Registros"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cómo exporto los registros?",
+     "e": "¿Cómo exporto los registros?"
+    }
+   ],
+   "siguientes": [
+    "exportar"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "exportar",
+   "tema": "Registros",
+   "titulo": "Exportar registros",
+   "ejemplos": [
+    "como exporto los registros",
+    "descargar en excel",
+    "exportar a csv",
+    "bajar los datos",
+    "formato json",
+    "puedo exportar a pdf",
+    "seleccionar para exportar"
+   ],
+   "claves": [
+    "exportar",
+    "exporto",
+    "descargar",
+    "descargo",
+    "excel",
+    "csv",
+    "json",
+    "pdf",
+    "datos",
+    "bajar"
+   ],
+   "texto": "En **Registros**, abajo, está **Exportar o compartir**: elige **CSV**, **Excel** o **JSON**. Se exporta lo que **seleccionaste** con las casillas o, si no seleccionaste nada, **todo lo filtrado**.\nEl archivo incluye especie, categoría, índice, procedencia, tipo de adquisición, sitio, departamento, municipio, vereda o barrio, coordenadas, usuario y datos adicionales.\n**PDF** y **envío por correo** todavía no están disponibles (siguiente entrega).",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/registros",
+     "e": "Ir a Registros"
+    }
+   ],
+   "siguientes": [
+    "compartir"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "compartir",
+   "tema": "Registros",
+   "titulo": "Compartir",
+   "ejemplos": [
+    "como comparto un resultado",
+    "compartir por correo",
+    "enlace de solo lectura",
+    "enviar el registro a un companero"
+   ],
+   "claves": [
+    "compartir",
+    "comparto",
+    "correo",
+    "enlace",
+    "enviar",
+    "link",
+    "companero"
+   ],
+   "texto": "Compartir por **correo o enlace de solo lectura** es una funcionalidad prevista que **aún no está disponible**. Por ahora puedes **exportar** (CSV, Excel o JSON) y enviar el archivo, o pedirle al administrador que revise tus registros: todos los usuarios ven las muestras guardadas del semillero.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo exporto los registros?",
+     "e": "¿Cómo exporto los registros?"
+    }
+   ],
+   "siguientes": [
+    "exportar"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "eliminar",
+   "tema": "Registros",
+   "titulo": "Eliminar una muestra",
+   "ejemplos": [
+    "como borro una muestra",
+    "eliminar un registro",
+    "quiero quitar una foto",
+    "puedo recuperar una muestra eliminada"
+   ],
+   "claves": [
+    "eliminar",
+    "elimino",
+    "borrar",
+    "borro",
+    "quitar",
+    "recuperar",
+    "papelera"
+   ],
+   "texto": "En el detalle de la muestra pulsa **Eliminar muestra** (solo quien la creó o el administrador). Se borran la muestra, su imagen y su análisis y **no se puede deshacer**. Si solo te equivocaste de categoría, mejor usa **Etiqueta del investigador**.",
+   "acciones": [],
+   "siguientes": [
+    "corregir_etiqueta"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "datos_referencia",
+   "tema": "Registros",
+   "titulo": "Datos de referencia",
+   "ejemplos": [
+    "como agrego un dato de referencia",
+    "resultados quimicos de la muestra",
+    "agregar un dato extra",
+    "campo adicional de la muestra"
+   ],
+   "claves": [
+    "referencia",
+    "quimico",
+    "quimicos",
+    "extra",
+    "adicional",
+    "dato",
+    "linalool"
+   ],
+   "texto": "En el detalle de la muestra, **+ Agregar dato de referencia (opcional)** te deja guardar un nombre y un valor (por ejemplo, un resultado de laboratorio). Quedan en **Datos adicionales** y se exportan. La importación masiva de resultados químicos todavía no está disponible.",
+   "acciones": [],
+   "siguientes": [
+    "exportar"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "crear_cuenta",
+   "tema": "Cuenta",
+   "titulo": "Crear una cuenta o iniciar sesión",
+   "ejemplos": [
+    "como creo una cuenta",
+    "como me registro",
+    "como inicio sesion",
+    "no puedo entrar",
+    "no me deja iniciar sesion",
+    "mi contrasena no funciona",
+    "como me registro en la plataforma",
+    "quiero crear mi usuario",
+    "como me inscribo",
+    "como accedo a la plataforma"
+   ],
+   "claves": [
+    "cuenta",
+    "registro",
+    "registrar",
+    "registrarme",
+    "iniciar sesion",
+    "entrar",
+    "acceder",
+    "ingresar",
+    "login",
+    "contrasena",
+    "usuario",
+    "crear cuenta",
+    "inscribo",
+    "acceso"
+   ],
+   "texto": "En la pantalla de acceso pulsa **Crear cuenta**, escribe tu nombre, correo y una contraseña de **al menos 8 caracteres**. La primera cuenta del sistema queda como **administrador**; las demás, como **investigador**. Si se configuró el dominio institucional, solo se aceptan correos `@uniminuto.edu.co`.\nSi no puedes entrar, revisa el correo y la contraseña; si dice «no hay conexión con el servidor», ver ese tema.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "Olvidé mi contraseña",
+     "e": "Olvidé mi contraseña"
+    }
+   ],
+   "siguientes": [
+    "contrasena_olvidada",
+    "error_conexion"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "contrasena_olvidada",
+   "tema": "Cuenta",
+   "titulo": "Olvidé mi contraseña",
+   "ejemplos": [
+    "olvide mi contrasena",
+    "recuperar contrasena",
+    "restablecer clave",
+    "perdi mi contrasena",
+    "cambiar contrasena"
+   ],
+   "claves": [
+    "olvide",
+    "olvido",
+    "recuperar",
+    "restablecer",
+    "contrasena",
+    "clave",
+    "password",
+    "cambiar contrasena"
+   ],
+   "texto": "Todavía **no hay recuperación automática de contraseña** ni cambio de contraseña desde el perfil (está pendiente). Por ahora, escribe al **docente asesor o al administrador de la plataforma** para que te ayuden, o crea una cuenta nueva con otro correo.",
+   "acciones": [],
+   "siguientes": [
+    "soporte"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "roles",
+   "tema": "Cuenta",
+   "titulo": "Roles y permisos",
+   "ejemplos": [
+    "que es un administrador",
+    "que puede hacer un investigador",
+    "roles de usuario",
+    "quien puede editar el proyecto",
+    "por que no puedo agregar categorias"
+   ],
+   "claves": [
+    "rol",
+    "roles",
+    "administrador",
+    "investigador",
+    "permisos",
+    "permiso",
+    "puede",
+    "editar"
+   ],
+   "texto": "Hay dos roles:\n- **Investigador**: analiza, guarda, busca, corrige y exporta; edita o elimina **sus propias** muestras.\n- **Administrador**: además edita **Proyectos y etapas** (etapas, categorías y campos) y puede corregir o eliminar cualquier muestra.\nTodos los usuarios ven las muestras guardadas del semillero.",
+   "acciones": [],
+   "siguientes": [
+    "proyectos_etapas"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "instalar_app",
+   "tema": "Cuenta",
+   "titulo": "Instalar como aplicación",
+   "ejemplos": [
+    "como instalo la aplicacion",
+    "puedo instalarla en el celular",
+    "agregar a pantalla de inicio",
+    "descargar la app",
+    "funciona sin conexion"
+   ],
+   "claves": [
+    "instalar",
+    "instalo",
+    "aplicacion",
+    "celular",
+    "pantalla de inicio",
+    "app",
+    "descargar",
+    "pwa",
+    "sin conexion",
+    "offline"
+   ],
+   "texto": "La plataforma se puede **instalar como aplicación** desde el navegador, sin tienda: en **Perfil › Instalar como aplicación** o con el menú del navegador (**Agregar a pantalla de inicio**). Requiere HTTPS. Los **datos no se guardan sin conexión** en este avance: hace falta internet para analizar y consultar.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/perfil",
+     "e": "Ir a Perfil"
+    }
+   ],
+   "siguientes": [],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "cerrar_sesion",
+   "tema": "Cuenta",
+   "titulo": "Cerrar sesión",
+   "ejemplos": [
+    "como cierro sesion",
+    "salir de la cuenta",
+    "cerrar mi sesion"
+   ],
+   "claves": [
+    "cerrar sesion",
+    "salir",
+    "logout",
+    "desconectar"
+   ],
+   "texto": "Entra a **Perfil** y pulsa **Cerrar sesión**.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/perfil",
+     "e": "Ir a Perfil"
+    }
+   ],
+   "siguientes": [],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "proyectos_etapas",
+   "tema": "Proyecto",
+   "titulo": "Proyectos, etapas, categorías y campos",
+   "ejemplos": [
+    "como agrego una categoria",
+    "como creo una etapa",
+    "donde edito las categorias de madurez",
+    "agregar un campo a la muestra",
+    "para que sirven las etapas del proyecto"
+   ],
+   "claves": [
+    "proyecto",
+    "proyectos",
+    "etapa",
+    "etapas",
+    "categoria",
+    "categorias",
+    "campo",
+    "campos",
+    "agregar",
+    "crear",
+    "definir"
+   ],
+   "texto": "En **Perfil › Proyectos y etapas** (solo administrador) puedes:\n- Crear y **activar etapas** del proyecto.\n- Agregar o quitar **categorías de madurez** por especie (el código, por ejemplo `L5`, debe coincidir con la carpeta de clase del modelo).\n- Agregar **campos adicionales** de la muestra.\nLos cambios se guardan automáticamente. Una categoría usada en análisis no se puede borrar.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/proyectos",
+     "e": "Abrir Proyectos y etapas"
+    }
+   ],
+   "siguientes": [
+    "roles"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "yolo_que_es",
+   "tema": "YOLO",
+   "titulo": "Qué es YOLO",
+   "ejemplos": [
+    "que es yolo",
+    "para que se usa yolo",
+    "como funciona el reconocimiento de imagenes",
+    "que es clasificacion",
+    "que version de yolo usan"
+   ],
+   "claves": [
+    "yolo",
+    "reconocimiento",
+    "clasificacion",
+    "inteligencia artificial",
+    "modelo",
+    "ultralytics",
+    "yolo11",
+    "yolo26",
+    "version"
+   ],
+   "texto": "**YOLO** es una familia de modelos de inteligencia artificial para interpretar imágenes (paquete `ultralytics`, en Python). Se entrena con fotos ya clasificadas y luego, ante una foto nueva, responde una **clase** y un **porcentaje de confianza**.\nEl proyecto usa la variante de **clasificación**: una carpeta por etapa (L1, L2…), sin dibujar cajas. Se parte de **YOLO11** y se compara con **YOLO26** usando Python 3.12.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo se conecta el modelo YOLO?",
+     "e": "¿Cómo se conecta el modelo YOLO?"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cómo se etiquetan las imágenes?",
+     "e": "¿Cómo se etiquetan las imágenes?"
+    }
+   ],
+   "siguientes": [
+    "conectar_modelo",
+    "etiquetado"
+   ],
+   "rol": null,
+   "fuente": "Documentación de Ultralytics; guía del semillero",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "conectar_modelo",
+   "tema": "YOLO",
+   "titulo": "Conectar el modelo entrenado",
+   "ejemplos": [
+    "como se conecta el modelo yolo",
+    "donde pongo el archivo best.pt",
+    "como activo yolo",
+    "instalar ultralytics",
+    "como cambio de yolo11 a yolo26",
+    "usar el modelo entrenado"
+   ],
+   "claves": [
+    "conectar",
+    "activar",
+    "best",
+    "pt",
+    "ultralytics",
+    "instalar",
+    "modelo entrenado",
+    "pesos",
+    "models",
+    "cambiar"
+   ],
+   "texto": "**Para activar YOLO** (administrador):\n1. Entrena con carpetas `train/val/test`, una subcarpeta por clase (`L1`, `L2`…).\n2. Copia `runs/classify/train/weights/best.pt` a `models/lavanda_cls.pt` (o `limoncillo_cls.pt`; `modelo_cls.pt` sirve para ambas).\n3. Instala `ultralytics` (`pip install -U ultralytics`) y reinicia la plataforma.\n4. Los nombres de clase del modelo deben coincidir con los códigos de las categorías.\nPara comparar YOLO11 y YOLO26 entrena dos modelos con el mismo conjunto y cambia el archivo. El adaptador está probado con un modelo simulado; falta probarlo con uno real.",
+   "acciones": [],
+   "siguientes": [
+    "yolo_que_es"
+   ],
+   "rol": "administrador",
+   "fuente": "README de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "etiquetado",
+   "tema": "YOLO",
+   "titulo": "Etiquetado de las imágenes",
+   "ejemplos": [
+    "como se etiquetan las imagenes",
+    "que es roboflow",
+    "herramienta de etiquetado",
+    "que es etiquetar",
+    "roboflow es gratis",
+    "necesito dibujar cajas"
+   ],
+   "claves": [
+    "etiquetar",
+    "etiquetado",
+    "etiqueta",
+    "roboflow",
+    "labelimg",
+    "cvat",
+    "cajas",
+    "carpeta",
+    "clase",
+    "anotar"
+   ],
+   "texto": "**Etiquetar** es decirle al modelo la respuesta correcta de cada foto. Con YOLO de **clasificación** la etiqueta es la **carpeta de cada etapa**: no hace falta dibujar cajas. El docente asigna la etapa de cada planta con un criterio visible (en lavanda, el porcentaje de flores abiertas).\nEl semillero contempla **Roboflow** para organizar el conjunto. Ojo: en su plan gratuito los datos son **públicos** y los límites cambian; confirma las condiciones vigentes antes de subir imágenes.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cuáles son las etapas de la lavanda?",
+     "e": "¿Cuáles son las etapas de la lavanda?"
+    }
+   ],
+   "siguientes": [
+    "etapas_dinamico",
+    "prueba_piloto"
+   ],
+   "rol": null,
+   "fuente": "Documentación de Ultralytics y Roboflow; guía de YOLO del semillero",
+   "nivel": "sustentado"
+  },
+  {
+   "id": "prueba_piloto",
+   "tema": "Captura",
+   "titulo": "Prueba piloto",
+   "ejemplos": [
+    "que es la prueba piloto",
+    "cuantas fotos tiene el piloto",
+    "para que sirve el piloto",
+    "cuando es la prueba piloto",
+    "piloto de captura de imagenes",
+    "15 de iphone y 15 de android"
+   ],
+   "claves": [
+    "piloto",
+    "prueba",
+    "30 fotos",
+    "iphone",
+    "android",
+    "ios",
+    "dispositivos",
+    "captura"
+   ],
+   "texto": "La **prueba piloto** es un ensayo corto del protocolo de captura: **30 fotos de dataset** (15 con un iPhone y 15 con un Android) de 5 ramilletes de lavanda, con tres ángulos, más fotos auxiliares (tarjeta gris y separadoras). Sirve para validar el protocolo, las fichas y el flujo con YOLO **antes** de tomar las ~2.000 imágenes. **No mide la calidad del modelo.** La fecha la define el docente.",
+   "acciones": [
+    {
+     "t": "pregunta",
+     "d": "¿Cómo se nombran las fotos?",
+     "e": "¿Cómo se nombran las fotos?"
+    }
+   ],
+   "siguientes": [
+    "nombre_archivos",
+    "angulos"
+   ],
+   "rol": null,
+   "fuente": "Guía de la prueba piloto del semillero",
+   "nivel": "propuesta"
+  },
+  {
+   "id": "nombre_archivos",
+   "tema": "Captura",
+   "titulo": "Nombre y código de las fotos",
+   "ejemplos": [
+    "como se nombran las fotos",
+    "codigo de cada imagen",
+    "como renombro las fotos",
+    "que significa 20261108_s01",
+    "identificar las fotos del celular",
+    "nombre del archivo"
+   ],
+   "claves": [
+    "nombre",
+    "nombres",
+    "renombrar",
+    "renombro",
+    "codigo",
+    "identificar",
+    "archivo",
+    "archivos",
+    "id_imagen",
+    "nnn"
+   ],
+   "texto": "Cada foto del conjunto recibe un **código único**: `AAAAMMDD_S01_IOS01_LAV-P02_OBL_007.jpg` (fecha, sesión, teléfono, planta, ángulo y número de foto en ese teléfono). La **etapa no va en el nombre**: vive en la ficha de plantas, así una corrección no obliga a renombrar. En el teléfono las fotos se agrupan en un álbum por sesión, con una foto separadora del código de cada planta, y se renombran en el computador con la ficha de Excel.",
+   "acciones": [],
+   "siguientes": [
+    "prueba_piloto"
+   ],
+   "rol": null,
+   "fuente": "Ficha de registro del semillero",
+   "nivel": "propuesta"
+  },
+  {
+   "id": "conjunto_imagenes",
+   "tema": "Captura",
+   "titulo": "Tamaño del conjunto de imágenes",
+   "ejemplos": [
+    "cuantas imagenes se necesitan",
+    "por que 2000 imagenes",
+    "cuantas fotos por etapa",
+    "como se divide en entrenamiento y prueba",
+    "70 15 15"
+   ],
+   "claves": [
+    "imagenes",
+    "2000",
+    "cuantas",
+    "cantidad",
+    "entrenamiento",
+    "validacion",
+    "prueba",
+    "particion",
+    "por etapa",
+    "clase"
+   ],
+   "texto": "El docente fijó unas **2.000 imágenes**. La propuesta del equipo es: lavanda 4 etapas × 280, limoncillo 3 clases × 260 y 100 imágenes «sin planta», separadas **70/15/15 por planta** (no por foto). La documentación de Ultralytics acepta de 200 a 500 imágenes por clase en tareas acotadas; la meta de 1.500 por clase para producción no es alcanzable y se declara como limitación. Ningún artículo fija un mínimo por clase.",
+   "acciones": [],
+   "siguientes": [
+    "prueba_piloto"
+   ],
+   "rol": null,
+   "fuente": "Ultralytics (2026); Antunes et al. (2024)",
+   "nivel": "propuesta"
+  },
+  {
+   "id": "error_conexion",
+   "tema": "Soporte",
+   "titulo": "No hay conexión con el servidor",
+   "ejemplos": [
+    "dice no hay conexion con el servidor",
+    "failed to fetch",
+    "error de conexion",
+    "la pagina no carga",
+    "no responde la plataforma"
+   ],
+   "claves": [
+    "conexion",
+    "servidor",
+    "fetch",
+    "carga",
+    "responde",
+    "caido",
+    "internet",
+    "error de red"
+   ],
+   "texto": "Ese aviso significa que el navegador no logra comunicarse con el servidor:\n- Si ejecutas la plataforma en tu computador, revisa que la terminal siga ejecutando `python run.py` y recarga con **Ctrl+F5**.\n- Si usas la versión publicada, revisa tu internet y vuelve a intentar.\n- La pantalla puede verse aunque el servidor esté apagado, porque la interfaz queda guardada en el navegador.",
+   "acciones": [],
+   "siguientes": [
+    "soporte"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "error_imagen",
+   "tema": "Soporte",
+   "titulo": "La imagen no se sube",
+   "ejemplos": [
+    "no puedo subir la imagen",
+    "dice que no es una imagen valida",
+    "imagen muy pesada",
+    "formato de imagen",
+    "error al analizar",
+    "mis fotos del iphone son heic",
+    "la foto esta en formato heic"
+   ],
+   "claves": [
+    "subir",
+    "imagen",
+    "valida",
+    "pesada",
+    "tamano",
+    "formato",
+    "heic",
+    "jpg",
+    "png",
+    "error"
+   ],
+   "texto": "La plataforma acepta **JPG, PNG o WebP de hasta 15 MB**. Si tu iPhone guarda en **HEIC**, cambia a **Ajustes › Cámara › Formatos › Más compatible** o convierte la imagen. Si el mensaje es «el archivo no es una imagen válida», prueba con otra foto o tómala de nuevo con **Foto**. No envíes las fotos por WhatsApp antes de subirlas: se comprimen.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/analizar",
+     "e": "Ir a Analizar"
+    }
+   ],
+   "siguientes": [
+    "buena_foto"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "privacidad",
+   "tema": "Soporte",
+   "titulo": "Privacidad y datos",
+   "ejemplos": [
+    "donde se guardan mis datos",
+    "quien ve mis fotos",
+    "es seguro mi usuario",
+    "privacidad",
+    "se guardan mis preguntas al asistente"
+   ],
+   "claves": [
+    "privacidad",
+    "datos",
+    "seguro",
+    "segura",
+    "seguridad",
+    "guardan",
+    "ve",
+    "personales",
+    "contrasena"
+   ],
+   "texto": "- Las **contraseñas se guardan cifradas** (hash), nunca en texto.\n- Las **imágenes y registros** quedan en el servidor del semillero y las muestras guardadas las ven los usuarios con cuenta.\n- Este asistente solo guarda el texto de una pregunta cuando **no pudo responderla** o cuando marcas una respuesta como poco útil, para que el equipo mejore la ayuda; no guarda tus conversaciones.\nLa política de datos personales del proyecto la define el docente asesor.",
+   "acciones": [],
+   "siguientes": [
+    "soporte"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "soporte",
+   "tema": "Soporte",
+   "titulo": "Contacto y soporte",
+   "ejemplos": [
+    "con quien hablo si hay un problema",
+    "contacto del docente",
+    "reportar un error",
+    "a quien le pregunto",
+    "soporte tecnico",
+    "necesito hablar con una persona"
+   ],
+   "claves": [
+    "soporte",
+    "contacto",
+    "ayuda",
+    "reportar",
+    "docente",
+    "asesor",
+    "persona",
+    "problema",
+    "error",
+    "hablar"
+   ],
+   "texto": "Si esto no resuelve tu duda:\n- Escribe al **docente asesor del semillero** (MEd. Héctor Orlando Tarazona Galán) o al **administrador** de la plataforma.\n- Si el asistente no entendió tu pregunta, queda guardada para que el equipo la agregue; también puedes marcar **👎** en una respuesta.\n- Para errores de la plataforma, anota la pantalla, lo que hacías y el mensaje que apareció.",
+   "acciones": [],
+   "siguientes": [
+    "privacidad"
+   ],
+   "rol": null,
+   "fuente": null,
+   "nivel": "plataforma"
+  },
+  {
+   "id": "despliegue",
+   "tema": "Proyecto",
+   "titulo": "Publicación en hosting",
+   "ejemplos": [
+    "como se publica la plataforma",
+    "funciona en hostinger",
+    "hosting con dominio",
+    "necesito https",
+    "puedo subirla a un hosting compartido"
+   ],
+   "claves": [
+    "hosting",
+    "hostinger",
+    "dominio",
+    "publicar",
+    "despliegue",
+    "desplegar",
+    "servidor",
+    "vps",
+    "https",
+    "cpanel"
+   ],
+   "texto": "La plataforma es una aplicación **Flask (Python 3.12)**. Un hosting compartido **solo PHP** no la ejecuta: se necesita un plan con **soporte Python** (por ejemplo «Setup Python App» con Passenger) o un **VPS**, siempre con **HTTPS** (necesario para cámara, ubicación e instalación). YOLO/PyTorch es pesado (varios GB): normalmente requiere VPS. Pasos y variables en el archivo `DESPLIEGUE.md`.",
+   "acciones": [],
+   "siguientes": [
+    "conectar_modelo"
+   ],
+   "rol": "administrador",
+   "fuente": "DESPLIEGUE.md de la plataforma",
+   "nivel": "plataforma"
+  },
+  {
+   "id": "muestra_exacta",
+   "tema": "Colorimetría",
+   "titulo": "¿Cómo identifico la muestra exacta?",
+   "ejemplos": [
+    "como identifico la muestra exacta",
+    "que es el id del colorimetro",
+    "como se nombra una muestra de romero",
+    "que significa Romero3.2.1",
+    "como indico la planta y la zona",
+    "para que sirve la zona y la repeticion",
+    "como selecciono la planta o fruta exacta"
+   ],
+   "claves": [
+    "muestra",
+    "exacta",
+    "identificar",
+    "individuo",
+    "zona",
+    "repeticion",
+    "colorimetro",
+    "id",
+    "planta",
+    "fruta"
+   ],
+   "texto": "En **Analizar → Datos de la muestra**, al elegir albahaca, manzanilla, romero o piña aparecen tres selectores: **planta o fruta**, **zona** y **repetición** (1 a 3 cada uno). Con ellos la plataforma arma el **ID de Colorimetría**, por ejemplo `Romero3.2.1` o `Piña1.3.2`, igual al nombre que lleva esa lectura en el CSV del colorímetro.\nEs opcional, pero si lo llenas la foto se une sola con su lectura. Deben ir los tres juntos o ninguno. También puedes indicar el **día de seguimiento** (toma).",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/analizar",
+     "e": "Ir a Analizar"
+    },
+    {
+     "t": "pregunta",
+     "d": "¿Cómo se une la lectura del colorímetro con la foto?",
+     "e": "¿Cómo se une la lectura del colorímetro con la foto?"
+    }
+   ],
+   "rol": null,
+   "nivel": "plataforma",
+   "fuente": "Plataforma Madurez + sistema de Colorimetría",
+   "siguientes": [
+    "colorimetro_csv"
+   ]
+  },
+  {
+   "id": "colorimetro_csv",
+   "tema": "Colorimetría",
+   "titulo": "¿Cómo se une la lectura del colorímetro con la foto?",
+   "ejemplos": [
+    "como subo el csv del colorimetro",
+    "como se une la lectura del colorimetro con la foto",
+    "como importo las lecturas del colorimetro",
+    "donde cargo los archivos de colorimetria",
+    "como sincronizo colorimetria con la plataforma",
+    "que pasa con las lecturas sin muestra"
+   ],
+   "claves": [
+    "colorimetro",
+    "csv",
+    "lecturas",
+    "importar",
+    "cargar",
+    "sincronizar",
+    "colorimetria",
+    "vincular",
+    "archivo"
+   ],
+   "texto": "El **administrador** carga los CSV del colorímetro (columnas `name`, `L`, `a`, `b` y las longitudes de onda). La plataforma une cada lectura con la muestra que tenga **el mismo ID** (p. ej. `Romero3.2.1`) y, si ambos la traen, el mismo **día de seguimiento**.\nSi la lectura llega antes que la foto, queda a la espera y se une automáticamente cuando registres la muestra con ese ID. En el detalle de la muestra verás el promedio L*a*b* y el estado según los rangos de Colorimetría.",
+   "acciones": [
+    {
+     "t": "ruta",
+     "d": "#/registros",
+     "e": "Ir a Registros"
+    }
+   ],
+   "rol": null,
+   "nivel": "plataforma",
+   "fuente": "Plataforma Madurez + sistema de Colorimetría",
+   "siguientes": [
+    "muestra_exacta"
+   ]
+  }
+ ],
+ "conversacion": {
+  "saludo": {
+   "claves": [
+    "hola",
+    "buenas",
+    "buenos dias",
+    "buenas tardes",
+    "buenas noches",
+    "hey",
+    "saludos",
+    "buen dia"
+   ],
+   "texto": "¡Hola! Soy **{nombre}**, la asistente de Madurez. Puedo explicarte cómo analizar una planta, tomar buenas fotos, interpretar el resultado, exportar registros y más. ¿En qué te ayudo?"
+  },
+  "gracias": {
+   "claves": [
+    "gracias",
+    "muchas gracias",
+    "te agradezco",
+    "mil gracias",
+    "excelente",
+    "perfecto",
+    "genial"
+   ],
+   "texto": "¡Con gusto! Si necesitas algo más, aquí estoy."
+  },
+  "despedida": {
+   "claves": [
+    "chao",
+    "adios",
+    "hasta luego",
+    "nos vemos",
+    "bye"
+   ],
+   "texto": "¡Hasta pronto! Que tengas una buena jornada de investigación."
+  },
+  "identidad": {
+   "claves": [
+    "quien eres",
+    "como te llamas",
+    "eres una persona",
+    "eres inteligencia artificial",
+    "eres un robot",
+    "que eres",
+    "eres ia"
+   ],
+   "texto": "Soy **{nombre}**, la asistente guiada de Madurez. No soy una persona ni una IA generativa: respondo con **información documentada del proyecto** y con datos de tu cuenta. Si no sé algo, te lo digo y dejo tu pregunta anotada para que el equipo la agregue."
+  },
+  "capacidades": {
+   "claves": [
+    "que puedes hacer",
+    "en que me ayudas",
+    "que sabes",
+    "temas de ayuda",
+    "para que sirves",
+    "que temas manejas",
+    "ayuda"
+   ],
+   "texto": "Puedo ayudarte con:\n- **Análisis y fotos**: cómo analizar, buenas fotos, cámara, escaneo.\n- **Resultados**: índice visual, indicadores, confianza, corregir etiquetas.\n- **Datos de la muestra**: adquisición y origen geográfico.\n- **Registros**: guardar, buscar, exportar.\n- **Cuenta y roles**, **YOLO y etiquetado**, **prueba piloto** y **soporte**.\nTambién consulto tus datos: «¿cuántas muestras tengo?», «mi última muestra», «categorías de lavanda»."
+  }
+ },
+ "contexto": {
+  "#/inicio": [
+   "¿Cómo empiezo?",
+   "¿Qué no hace la plataforma?",
+   "¿Cuántas muestras tengo?"
+  ],
+  "#/analizar": [
+   "¿Cómo tomo una buena foto?",
+   "¿Qué datos de origen debo llenar?",
+   "¿Qué es el modo prototipo?"
+  ],
+  "#/resultado": [
+   "¿Qué es el índice visual?",
+   "¿Cómo guardo el resultado?",
+   "¿Qué significan los avisos de calidad de la foto?"
+  ],
+  "#/registros": [
+   "¿Cómo exporto los registros?",
+   "¿Cómo filtro por municipio?",
+   "¿Cómo corrijo la etiqueta del modelo?"
+  ],
+  "#/muestra": [
+   "¿Cómo corrijo la etiqueta del modelo?",
+   "¿Cómo agrego un dato de referencia?",
+   "¿Cómo borro una muestra?"
+  ],
+  "#/perfil": [
+   "¿Qué es un administrador?",
+   "¿Cómo instalo la aplicación?",
+   "¿Cómo cierro sesión?"
+  ],
+  "#/proyectos": [
+   "¿Cómo agrego una categoría?",
+   "¿Cuáles son las etapas de la lavanda?",
+   "¿Cómo se conecta el modelo YOLO?"
+  ]
+ }
+}
